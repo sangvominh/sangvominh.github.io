@@ -24,7 +24,7 @@
     </script>
     <script>
       // Google Tag Manager, có sẵn thẻ Google Analytics bên trong. Chỉ đếm ở địa chỉ chính.
-      if (['minhsangdev.cv', 'www.minhsangdev.cv'].includes(location.hostname)) {
+      if (location.hostname === 'minhsangdev.cv') {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); }; // dùng trong src/analytics.ts
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
