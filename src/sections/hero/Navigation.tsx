@@ -8,7 +8,7 @@ import { useLang } from '../../i18n';
 function LangButton() {
   const { lang, setLang, t } = useLang();
   return (
-    <button onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')} aria-label={t('Switch to English', 'Chuyển sang tiếng Việt')}>
+    <button className="lang-toggle" type="button" onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')} aria-label={t('Switch to English', 'Chuyển sang tiếng Việt')}>
       <span className={lang === 'vi' ? 'selected' : ''}>VI</span> / <span className={lang === 'en' ? 'selected' : ''}>EN</span>
     </button>
   );
@@ -65,27 +65,11 @@ export default function Navigation() {
   const { t, lang } = useLang();
   const mailLink = useMail();
   const cvUrl = cvUrls[lang];
-  const [open, setOpen] = useState(false);
-  const nav = useRef<HTMLElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
   const cvLabel = cvUrl ? t('Xem CV', 'View CV') : t('Yêu cầu CV qua email', 'Request CV by email');
   const cv = cvUrl ?? (mail ? mail + '?subject=' + encodeURIComponent(t(`Xin CV của ${profile.name}`, `CV request for ${profile.name}`)) : '#top');
 
-  useEffect(() => {
-    if (!open) return;
-    const ctrl = new AbortController();
-    document.addEventListener('pointerdown', e => {
-      if (!nav.current?.contains(e.target as Node)) setOpen(false);
-    }, { signal: ctrl.signal });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
-    }, { signal: ctrl.signal });
-    return () => ctrl.abort();
-  }, [open]);
-
   return (
-    <nav className="hero-nav" ref={nav} aria-label={t('Điều hướng chính', 'Main navigation')}
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+    <nav className="hero-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
       <div className="hero-social">
         {Object.entries(socialIcons).map(([name, icon]) => {
           const href = profile.contacts[name as keyof typeof profile.contacts];
@@ -95,21 +79,15 @@ export default function Navigation() {
         })}
         <ZaloButton />
       </div>
-      <ThemeButton />
-      <button className="hero-menu" ref={toggle} aria-expanded={open} aria-controls="hero-links"
-        aria-label={t('Danh mục', 'Menu')} onClick={() => setOpen(!open)}>
-        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d={open ? 'M5 5l14 14M19 5 5 19' : 'M2 5h20M2 12h20M2 19h20'} />
-        </svg>
-      </button>
-      <div id="hero-links" className={open ? 'expanded' : ''} onClick={e => { if ((e.target as Element).closest('a')) setOpen(false); }}>
+      <div className="hero-links">
         <a href="#top">{t('Trang chủ', 'Home')}</a>
         <a href="#projects">{t('Dự án', 'Projects')}</a>
         <a href="#about">{t('Giới thiệu', 'About')}</a>
         <a {...mailLink}>{t('Liên hệ', 'Contact')}</a>
         <a className="hero-cv" href={cv} target={cvUrl ? "_blank" : undefined} rel="noopener noreferrer" title={cvLabel} aria-label={cvLabel}>CV</a>
-        <LangButton />
       </div>
+      <LangButton />
+      <ThemeButton />
     </nav>
   );
 }

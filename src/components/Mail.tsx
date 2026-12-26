@@ -40,14 +40,15 @@ function useCopy<T extends HTMLElement>() {
   return { text, state, copy };
 }
 
-/** Địa chỉ email hiện sẵn trên trang, kèm nút sao chép. */
+/** Địa chỉ email hiện sẵn trên trang: bấm vào để soạn thư, kèm nút sao chép. */
 export function MailAddress() {
   const { t } = useLang();
-  const { text, state, copy } = useCopy<HTMLSpanElement>();
+  const link = useMail();
+  const { text, state, copy } = useCopy<HTMLAnchorElement>();
   const label = state === 'copied' ? t('Đã sao chép', 'Copied') : state === 'manual' ? t('Đã chọn sẵn, hãy sao chép', 'Selected, copy it now') : t('Sao chép địa chỉ email', 'Copy email address');
   return (
     <div className="mail-line">
-      <span ref={text}>{address}</span>
+      <a ref={text} {...link}>{address}</a>
       <button type="button" onClick={copy} aria-label={label} title={label}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {state === 'copied' ? <path d="m4 12.5 5.5 5.5L20 7" /> : <><rect x="9" y="9" width="12" height="12" rx="2.5" /><path d="M5.5 15A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5" /></>}
