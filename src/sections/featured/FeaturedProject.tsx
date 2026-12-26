@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { trackProject } from '../../analytics';
 import { shotsOf, type MainProject } from '../../content/projects';
 import { useLang } from '../../i18n';
 import { SourceLink } from '../../components/Links';
@@ -8,8 +10,10 @@ import ProjectGallery from './ProjectGallery';
 export default function FeaturedProject({ p }: { p: MainProject }) {
   const { t, tx } = useLang();
   const name = tx(p.name);
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => trackProject(box.current!, p.id), [p.id]);
   return (
-    <article className="show wrap" id={p.id}>
+    <article className="show wrap" id={p.id} ref={box}>
       <div className="left">
         <ProjectGallery shots={shotsOf(p)} name={name} />
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../../analytics';
 import { socialIcons } from '../../components/Links';
 import { useMail } from '../../components/Mail';
 import { ZaloButton } from '../../components/Zalo';
@@ -8,7 +9,7 @@ import { useLang } from '../../i18n';
 function LangButton() {
   const { lang, setLang, t } = useLang();
   return (
-    <button className="lang-toggle" type="button" onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')} aria-label={t('Switch to English', 'Chuyển sang tiếng Việt')}>
+    <button className="lang-toggle" type="button" onClick={() => { const next = lang === 'vi' ? 'en' : 'vi'; setLang(next); track(`language_${next}`); }} aria-label={t('Switch to English', 'Chuyển sang tiếng Việt')}>
       <span className={lang === 'vi' ? 'selected' : ''}>VI</span> / <span className={lang === 'en' ? 'selected' : ''}>EN</span>
     </button>
   );

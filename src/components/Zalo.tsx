@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { track } from '../analytics';
 import { profile } from '../content/profile';
 import { useLang } from '../i18n';
 import { Card } from './Card';
@@ -12,7 +13,7 @@ export function ZaloButton() {
   const label = t('Kết nối qua Zalo', 'Connect on Zalo');
   return (
     <>
-      <button type="button" aria-haspopup="dialog" aria-label={label} title="Zalo" onClick={() => box.current!.showModal()}>
+      <button type="button" aria-haspopup="dialog" aria-label={label} title="Zalo" onClick={() => { box.current!.showModal(); track('zalo_open'); }}>
         <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={mark} /></svg>
       </button>
       <Card box={box} id="zalo-title" title={label} note={t('Mở Zalo và quét mã này', 'Scan this code with Zalo')}>

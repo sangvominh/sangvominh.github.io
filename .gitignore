@@ -4,3 +4,8 @@ dist
 *.local
 .env
 .wrangler
+
+# Chỉ giữ trên máy
+cv.tex
+cv-vi.tex
+src/content/zaloQRcode.jpg

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { track } from '../analytics';
 import { mail } from '../content/profile';
 import { useLang } from '../i18n';
 import { Card } from './Card';
@@ -29,6 +30,7 @@ function useCopy<T extends HTMLElement>() {
     return () => clearTimeout(timer);
   }, [state]);
   const copy = async () => {
+    track('email_copy');
     try {
       await navigator.clipboard.writeText(address);
       setState('copied');
@@ -81,8 +83,8 @@ export function MailProvider({ children }: { children: ReactNode }) {
   };
 
   const link: LinkProps = phone
-    ? { href: mail, onClick: showIfNothingOpens }
-    : { href: gmail, target: '_blank', rel: 'noopener noreferrer', onClick: show };
+    ? { href: mail, onClick: () => { track('contact_email'); showIfNothingOpens(); } }
+    : { href: gmail, target: '_blank', rel: 'noopener noreferrer', onClick: () => { track('contact_email'); show(); } };
 
   return (
     <Ctx.Provider value={link}>

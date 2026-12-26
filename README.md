@@ -33,6 +33,7 @@ Sửa cả `vi` và `en` nếu có. Giữ nguyên `id` khi đổi tên dự án.
 | Thay ảnh dự án | Chép ảnh vào `public/shots`, ghi tên file vào dòng của dự án |
 | Vẽ hình bằng code (như pipeline taxi) | Sửa `src/projects/<id>.tsx`, xem `src/projects/README.md` |
 | Cập nhật CV | Chép đè `src/content/cv.pdf` (tiếng Anh, địa chỉ `/cv.pdf`) và `src/content/cv-vi.pdf` (tiếng Việt, địa chỉ `/cv-vi.pdf`). Nút CV mở bản theo ngôn ngữ của trang. |
+| Đổi mã đo lượt xem | Mã `GTM-...` trong `index.html`. Các việc được đo và tên sự kiện nằm ở `src/analytics.ts`. |
 | Đổi màu, chữ | Đầu file `src/styles/base.css` |
 
 Đẩy lên nhánh `main` thì GitHub Actions tự test, build và đưa lên GitHub Pages (Settings > Pages > Source: GitHub Actions).

@@ -1,3 +1,4 @@
+import { trackCv } from '../../analytics';
 import { MailAddress, useMail } from '../../components/Mail';
 import { cvUrls, profile } from '../../content/profile';
 import { useLang } from '../../i18n';
@@ -19,7 +20,7 @@ export default function Hero() {
           <p className="about">{tx(profile.about)}</p>
           <div className="hero-actions">
             {cvUrl && (
-              <a className="hero-main" href={cvUrl} target="_blank" rel="noopener noreferrer">
+              <a className="hero-main" href={cvUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackCv(lang)}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8ZM14 3v5h5M9 13h6M9 17h4" /></svg>
                 {t('Xem CV', 'View CV')}
               </a>
