@@ -11,11 +11,13 @@ export const profile = {
 
   portrait: './ao-polo_avatar-vuong.webp',
   contacts: {
-    Email: 'mailto:vmsangvm@gmail.com',
+    Email: 'mailto:sang@minhsangdev.cv',
     GitHub: 'https://github.com/sangvominh',
     LinkedIn: 'https://www.linkedin.com/in/sang-vo-minh/',
     Facebook: 'https://www.facebook.com/msminhsang',
   },
+  /** Nút Zalo mở thẻ QR. link là địa chỉ nằm trong mã, qr là ảnh trong public/. */
+  zalo: { link: 'https://zaloapp.com/qr/p/1pwb8ezfybui4', qr: './zalo-qr.webp' },
 };
 
 const one = (files: Record<string, string>): string | undefined => Object.values(files)[0];

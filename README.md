@@ -16,6 +16,7 @@ Sửa cả `vi` và `en` nếu có. Giữ nguyên `id` khi đổi tên dự án.
 | Muốn | Làm |
 |---|---|
 | Tên, nghề nghiệp, giới thiệu, liên hệ | `src/content/profile.ts` → `name`, `role`, `about`, `contacts`. GitHub cũng là địa chỉ gốc cho các repo. |
+| Zalo | `zalo` trong `src/content/profile.ts`: `link` và ảnh mã QR trong `public/` |
 | Ảnh chân dung | Đặt ảnh trong `public/`, sửa `portrait` trong `src/content/profile.ts` |
 | Lời chào và nút Hero | `src/sections/hero/Hero.tsx` |
 | Menu | `src/sections/hero/Navigation.tsx` |

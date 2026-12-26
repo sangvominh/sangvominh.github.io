@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { socialIcons } from '../../components/Links';
+import { ZaloButton } from '../../components/Zalo';
 import { cvUrl, mail, profile } from '../../content/profile';
 import { useLang } from '../../i18n';
 
@@ -89,6 +90,7 @@ export default function Navigation() {
             <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{icon}</svg>
           </a>;
         })}
+        <ZaloButton />
       </div>
       <ThemeButton />
       <button className="hero-menu" ref={toggle} aria-expanded={open} aria-controls="hero-links"
