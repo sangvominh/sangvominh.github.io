@@ -1,0 +1,12 @@
+@import './styles/base.css';
+@import './sections/hero/hero.css';
+@import './sections/featured/featured.css';
+@import './sections/featured/gallery.css';
+@import './projects/tlc.css';
+@import './sections/catalog/catalog.css';
+@import './components/zoom.css';
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

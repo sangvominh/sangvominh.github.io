@@ -1,0 +1,23 @@
+#projects { padding-block: clamp(36px, 4vw, 64px) clamp(56px, 7vw, 104px); }
+
+#projects > h2 { margin-bottom: clamp(20px, 2.25vw, 34px); }
+.featured-name { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.featured-name h3 a { text-decoration: none; }
+.featured-name h3 a:hover { text-decoration: underline; text-underline-offset: .13em; text-decoration-thickness: 1px; }
+.featured-name .repo-link { color: var(--soft); }
+.featured-name .repo-link:hover { color: var(--ink); }
+.tech-stack dd { display: flex; flex-wrap: wrap; gap: 10px 16px; padding-top: 10px; }
+
+#projects .show:first-of-type { padding-top: 0; }
+#projects .show:last-child { padding-bottom: 0; }
+.show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--column-gap); padding: 48px 0; align-items: start; }
+.left { position: sticky; top: clamp(24px, 4svh, 48px); }
+
+@media (max-width: 900px) {
+  .show { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 0; }
+  .left { position: static; }
+}
+
+@media (max-width: 600px) {
+  .what { font-size: 16px; }
+}

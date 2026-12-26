@@ -1,0 +1,26 @@
+import type { Text } from '../i18n';
+
+export const profile = {
+  name: 'Võ Minh Sang',
+  role: { vi: 'Lập trình viên web fullstack', en: 'Full-stack web developer' } as Text,
+  /** Vài câu tự giới thiệu, hiện ngay dưới tên. */
+  about: {
+    vi: 'Mình là một Full-stack Web Developer, hiện đang là sinh viên năm cuối ngành Công nghệ thông tin tại Đại học Sài\u00a0Gòn. Mình yêu thích việc xây dựng những ứng dụng web có giao diện trực quan, hiệu năng tốt và khả năng mở rộng.',
+    en: 'I’m a full-stack web developer and a final-year Information Technology student at Saigon University. I enjoy building intuitive web applications that perform well and scale as they grow.',
+  } as Text,
+
+  portrait: './ao-polo_avatar-vuong.webp',
+  contacts: {
+    Email: 'mailto:vmsangvm@gmail.com',
+    GitHub: 'https://github.com/sangvominh',
+    LinkedIn: 'https://www.linkedin.com/in/sang-vo-minh/',
+    Facebook: 'https://www.facebook.com/msminhsang',
+  },
+};
+
+const one = (files: Record<string, string>): string | undefined => Object.values(files)[0];
+
+// Khi chưa có cv.pdf, nút CV mở email yêu cầu CV.
+export const cvUrl = one(import.meta.glob<string>('./cv.pdf', { eager: true, query: '?url&no-inline', import: 'default' }));
+
+export const mail = profile.contacts.Email;

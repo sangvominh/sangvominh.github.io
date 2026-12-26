@@ -1,0 +1,16 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  base: './', // tương đối: chạy được cả ở <user>.github.io lẫn <user>.github.io/<repo>
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // CV giữ địa chỉ cố định /cv.pdf, để link đã gửi cho người khác luôn mở bản mới nhất.
+        assetFileNames: (a) => (a.names.includes('cv.pdf') ? 'cv.pdf' : 'assets/[name]-[hash][extname]'),
+      },
+    },
+  },
+  test: { include: ['src/**/*.test.ts'] },
+});

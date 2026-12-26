@@ -1,0 +1,5 @@
+node_modules
+nhap-demo
+dist
+*.local
+.env
