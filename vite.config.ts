@@ -7,8 +7,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // CV giữ địa chỉ cố định /cv.pdf, để link đã gửi cho người khác luôn mở bản mới nhất.
-        assetFileNames: (a) => (a.names.includes('cv.pdf') ? 'cv.pdf' : 'assets/[name]-[hash][extname]'),
+        // CV giữ địa chỉ cố định /cv.pdf và /cv-vi.pdf, để link đã gửi cho người khác luôn mở bản mới nhất.
+        assetFileNames: (a) => (a.names.some((n) => n === 'cv.pdf' || n === 'cv-vi.pdf') ? '[name][extname]' : 'assets/[name]-[hash][extname]'),
       },
     },
   },

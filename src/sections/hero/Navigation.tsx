@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { socialIcons } from '../../components/Links';
 import { ZaloButton } from '../../components/Zalo';
-import { cvUrl, mail, profile } from '../../content/profile';
+import { cvUrls, mail, profile } from '../../content/profile';
 import { useLang } from '../../i18n';
 
 function LangButton() {
@@ -61,7 +61,8 @@ function ThemeButton() {
 }
 
 export default function Navigation() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const cvUrl = cvUrls[lang];
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
