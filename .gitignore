@@ -3,3 +3,4 @@ nhap-demo
 dist
 *.local
 .env
+.wrangler

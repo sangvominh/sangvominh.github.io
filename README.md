@@ -36,6 +36,8 @@ Sửa cả `vi` và `en` nếu có. Giữ nguyên `id` khi đổi tên dự án.
 
 Đẩy lên nhánh `main` thì GitHub Actions tự test, build và đưa lên GitHub Pages (Settings > Pages > Source: GitHub Actions).
 
+Bản phụ ở https://minhsangdev.cv chạy trên Cloudflare Workers, cấu hình trong `wrangler.jsonc`. Thẻ `canonical` trong `index.html` trỏ về trang chính.
+
 ## Cấu trúc giao diện
 
 - `src/App.tsx` sắp xếp các phần trên trang.
