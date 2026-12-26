@@ -1,9 +1,11 @@
-import { mail, profile } from '../../content/profile';
+import { MailAddress, useMail } from '../../components/Mail';
+import { profile } from '../../content/profile';
 import { useLang } from '../../i18n';
 import Navigation from './Navigation';
 
 export default function Hero() {
   const { t, tx } = useLang();
+  const mailLink = useMail();
   return (
     <header className="hero" id="top">
       <Navigation />
@@ -14,7 +16,10 @@ export default function Hero() {
             {profile.name}
           </h1>
           <p className="about">{tx(profile.about)}</p>
-          <a className="hero-contact" href={mail}>{t('Liên hệ với mình', 'Contact me')}</a>
+          <div className="hero-reach">
+            <a className="hero-contact" {...mailLink}>{t('Liên hệ với mình', 'Contact me')}</a>
+            <MailAddress />
+          </div>
         </div>
         <a className="hero-discover" href="#projects">
             {t('Khám phá dự án', 'Explore projects')}

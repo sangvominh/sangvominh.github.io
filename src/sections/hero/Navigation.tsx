@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { socialIcons } from '../../components/Links';
+import { useMail } from '../../components/Mail';
 import { ZaloButton } from '../../components/Zalo';
 import { cvUrls, mail, profile } from '../../content/profile';
 import { useLang } from '../../i18n';
@@ -62,6 +63,7 @@ function ThemeButton() {
 
 export default function Navigation() {
   const { t, lang } = useLang();
+  const mailLink = useMail();
   const cvUrl = cvUrls[lang];
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
@@ -87,7 +89,7 @@ export default function Navigation() {
       <div className="hero-social">
         {Object.entries(socialIcons).map(([name, icon]) => {
           const href = profile.contacts[name as keyof typeof profile.contacts];
-          return href && <a key={name} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={name} title={name}>
+          return href && <a key={name} {...(name === 'Email' ? mailLink : { href, target: '_blank', rel: 'noopener noreferrer' })} aria-label={name} title={name}>
             <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{icon}</svg>
           </a>;
         })}
@@ -104,7 +106,7 @@ export default function Navigation() {
         <a href="#top">{t('Trang chủ', 'Home')}</a>
         <a href="#projects">{t('Dự án', 'Projects')}</a>
         <a href="#about">{t('Giới thiệu', 'About')}</a>
-        <a href={mail}>{t('Liên hệ', 'Contact')}</a>
+        <a {...mailLink}>{t('Liên hệ', 'Contact')}</a>
         <a className="hero-cv" href={cv} target={cvUrl ? "_blank" : undefined} rel="noopener noreferrer" title={cvLabel} aria-label={cvLabel}>CV</a>
         <LangButton />
       </div>
