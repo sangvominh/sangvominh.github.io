@@ -19,7 +19,7 @@ Sửa cả `vi` và `en` nếu có. Giữ nguyên `id` khi đổi tên dự án.
 | Zalo | `zalo` trong `src/content/profile.ts`: `link` và ảnh mã QR trong `public/` |
 | Ảnh chân dung | Đặt ảnh trong `public/`, sửa `portrait` trong `src/content/profile.ts` |
 | Lời chào và nút Hero | `src/sections/hero/Hero.tsx` |
-| Menu | `src/sections/hero/Navigation.tsx` |
+| Header: mạng xã hội, ngôn ngữ, sáng tối | `src/sections/hero/Navigation.tsx` |
 | Tiêu đề hai phần dự án | `src/sections/featured/FeaturedProjects.tsx` và `src/sections/catalog/ProjectCatalog.tsx` |
 | Tên tab, lời ghi chú và dự án trong tab | `src/content/catalog.ts` → `name`, `note`, `items`. Trong mỗi dự án, sửa `what`, `tags`, `shot`, `live` và `repo` (tên repo). |
 | Dự án tiêu biểu | `src/content/featured.ts` |

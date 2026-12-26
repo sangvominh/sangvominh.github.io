@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { socialIcons } from '../../components/Links';
 import { useMail } from '../../components/Mail';
 import { ZaloButton } from '../../components/Zalo';
-import { cvUrls, mail, profile } from '../../content/profile';
+import { profile } from '../../content/profile';
 import { useLang } from '../../i18n';
 
 function LangButton() {
@@ -62,14 +62,11 @@ function ThemeButton() {
 }
 
 export default function Navigation() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const mailLink = useMail();
-  const cvUrl = cvUrls[lang];
-  const cvLabel = cvUrl ? t('Xem CV', 'View CV') : t('Yêu cầu CV qua email', 'Request CV by email');
-  const cv = cvUrl ?? (mail ? mail + '?subject=' + encodeURIComponent(t(`Xin CV của ${profile.name}`, `CV request for ${profile.name}`)) : '#top');
 
   return (
-    <nav className="hero-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
+    <nav className="hero-nav" aria-label={t('Liên kết và cài đặt', 'Links and settings')}>
       <div className="hero-social">
         {Object.entries(socialIcons).map(([name, icon]) => {
           const href = profile.contacts[name as keyof typeof profile.contacts];
@@ -78,13 +75,6 @@ export default function Navigation() {
           </a>;
         })}
         <ZaloButton />
-      </div>
-      <div className="hero-links">
-        <a href="#top">{t('Trang chủ', 'Home')}</a>
-        <a href="#projects">{t('Dự án', 'Projects')}</a>
-        <a href="#about">{t('Giới thiệu', 'About')}</a>
-        <a {...mailLink}>{t('Liên hệ', 'Contact')}</a>
-        <a className="hero-cv" href={cv} target={cvUrl ? "_blank" : undefined} rel="noopener noreferrer" title={cvLabel} aria-label={cvLabel}>CV</a>
       </div>
       <LangButton />
       <ThemeButton />

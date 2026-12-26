@@ -24,7 +24,7 @@ const one = (files: Record<string, string>): string | undefined => Object.values
 
 const cvEn = one(import.meta.glob<string>('./cv.pdf', { eager: true, query: '?url&no-inline', import: 'default' }));
 const cvVi = one(import.meta.glob<string>('./cv-vi.pdf', { eager: true, query: '?url&no-inline', import: 'default' }));
-// CV theo ngôn ngữ của trang. Thiếu một bản thì dùng bản còn lại, thiếu cả hai thì nút CV mở email yêu cầu CV.
+// CV theo ngôn ngữ của trang. Thiếu một bản thì dùng bản còn lại, thiếu cả hai thì ẩn nút Xem CV.
 export const cvUrls = { vi: cvVi ?? cvEn, en: cvEn ?? cvVi };
 
 export const mail = profile.contacts.Email;
