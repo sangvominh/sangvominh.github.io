@@ -1,5 +1,5 @@
 {
-  // Bản phụ trên Cloudflare. Trang chính là https://sangvominh.github.io (GitHub Pages).
+  // Trang chính https://minhsangdev.cv chạy trên Cloudflare. Bản phụ ở https://sangvominh.github.io (GitHub Pages).
   "name": "portfolio",
   "compatibility_date": "2026-12-26",
   "assets": { "directory": "./dist" },

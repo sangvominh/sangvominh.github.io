@@ -8,7 +8,7 @@
     <meta property="og:title" content="Võ Minh Sang, lập trình viên web fullstack" />
     <meta property="og:description" content="Dự án, thông tin và liên hệ." />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://sangvominh.github.io/" />
+    <link rel="canonical" href="https://minhsangdev.cv/" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
     <script>
@@ -23,8 +23,8 @@
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#191919' : '#ffffff';
     </script>
     <script>
-      // Google Tag Manager, có sẵn thẻ Google Analytics bên trong. Không đếm khi chạy trên máy.
-      if (!['localhost', '127.0.0.1'].includes(location.hostname)) {
+      // Google Tag Manager, có sẵn thẻ Google Analytics bên trong. Chỉ đếm ở địa chỉ chính.
+      if (['minhsangdev.cv', 'www.minhsangdev.cv'].includes(location.hostname)) {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); }; // dùng trong src/analytics.ts
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
